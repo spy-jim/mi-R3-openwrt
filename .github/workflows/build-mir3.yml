@@ -47,9 +47,9 @@ jobs:
       - name: Debug NAND dependency
         working-directory: openwrt
         run: |
-          grep -n "DEPENDS" package/utils/ubi-utils/Makefile || true
-          grep -n "FEATURES" target/linux/ramips/mt7620/target.mk  
-          grep -n "FEATURES" target/linux/ramips/mt7621/target.mk
+          grep -n "DEPENDS" package/utils/ubi-utils/Makefile package/utils/mtd-utils/Makefile || true
+          grep -n "FEATURES" target/linux/ramips/mt7620/target.mk || true
+          grep -n "FEATURES" target/linux/ramips/mt7621/target.mk || true
 
       - name: Configure build
         working-directory: openwrt
