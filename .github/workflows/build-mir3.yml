@@ -44,6 +44,13 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Debug NAND dependency
+        working-directory: openwrt
+        run: |
+          grep -n "DEPENDS" package/utils/ubi-utils/Makefile || true
+          grep -n "FEATURES" target/linux/ramips/mt7620/target.mk  
+          grep -n "FEATURES" target/linux/ramips/mt7621/target.mk
+
       - name: Configure build
         working-directory: openwrt
         run: |
