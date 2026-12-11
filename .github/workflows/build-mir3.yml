@@ -49,6 +49,10 @@ jobs:
         run: |
           cp ../seed.config .config
           make defconfig
+          for pkg in luci luci-ssl kmod-usb2 kmod-usb-storage block-mount kmod-fs-ext4 kmod-fs-vfat ubi-utils mtd-utils; do
+            grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config || { echo "ERROR: CONFIG_PACKAGE_${pkg} was dropped by defconfig!"; exit 1; }
+          done
+          echo "All required packages verified in .config"
 
       - name: Download sources
         working-directory: openwrt
