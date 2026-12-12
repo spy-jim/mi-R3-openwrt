@@ -1,3 +1,5 @@
+> ⚠️ **Not maintained.** This repository is archived and no longer updated. It is kept for reference only. See "Status" below.
+![Maintenance](https://img.shields.io/badge/maintenance-no%20longer%20maintained-red.svg)
 # OpenWrt 25.12 for Xiaomi Mi Router 3 (MIR3): archived experiment
 
 > **Status: archived.** This was an attempt to build a custom OpenWrt 25.12 image for the Xiaomi Mi Router 3 (`ramips/mt7620`, `xiaomi_miwifi-r3`) that boots from the router's NAND flash. It did **not** reach that goal. It is kept as a record of what was tried, what works, and what was learned.
